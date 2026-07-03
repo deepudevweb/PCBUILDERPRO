@@ -1,54 +1,33 @@
-# PCCRAFT — India's Ultimate 3D PC Builder
+# PCCRAFT v2 — India's Ultimate 3D PC Builder
 
-A production-ready, **fully static** web app to design a complete PC — and your whole desk setup — in interactive 3D. India-focused INR pricing, a real compatibility engine, power/thermal estimates, game FPS previews, and budget intelligence. Built only with open-source, no-charge libraries.
+A production-quality, **fully static** 3D PC configurator and desk-setup studio. Physically-based rendering with image-based lighting, a real compatibility rule engine with one-click fixes, power/thermal/noise estimation, game FPS previews, a parametric Smart Build generator, guided wizard, share cards, and an India-focused indicative pricing catalog. Open-source/no-cost stack only.
 
-## Stack
-- **Three.js** (CDN, ES modules) — 3D cabinet + room setup scenes
-- **GSAP** (CDN) — premium motion: intro, snap animations, counters, flythroughs
-- **Vanilla ES modules + modular CSS** — no build step, no backend
-- **Local JSON datasets** — parts, games, curated budget presets
-
-## Run locally
-JSON is loaded with `fetch`, so serve over HTTP (any static server):
-
+## Run
 ```bash
-# option 1
-npx serve .
-# option 2
-python3 -m http.server 8080
+npx serve .          # or: python3 -m http.server 8080
 ```
-Open http://localhost:8080
+Open the printed URL. (JSON loads via fetch — must be HTTP, not file://.)
 
 ## Deploy
-Any static host works: **GitLab Pages**, Netlify, Vercel, Cloudflare Pages.
-For GitLab Pages, add a `.gitlab-ci.yml` with a `pages` job that publishes the repo root to `public/`.
+Push to the default branch — `.gitlab-ci.yml` publishes to **GitLab Pages** automatically. Any static host works.
 
-## Project structure
+## Structure
 ```
-index.html          app shell (topbar / catalog / 3D stage / inspector / tabs)
-css/style.css       dark futuristic UI, focus states, reduced-motion, mobile fallback
-js/main.js          boot, intro animation, wiring
-js/store.js         state, localStorage saves, URL share encoding
-js/engines.js       compatibility · power/thermal · performance · games · budget
-js/scene.js         Three.js builder + setup scenes, drag-drop zones, RGB, explode/x-ray
-js/ui.js            catalog, inspector, analytics, overlays (benchmarks/compare/saved)
-data/parts.json     ~70 parts with INR prices (indicative, 2026), specs, compat tags
-data/games.json     18 games with FPS model parameters
-data/presets.json   curated budget builds with reasons + upgrade/downgrade paths
+index.html · css/style.css
+src/core     store (state · pub/sub · actions · persistence)
+src/data     catalog loader + enrichment
+src/engines  compatibility · power/perf/games · recommendation generator
+src/scene    renderer/IBL · procedural hardware + cables · setup rooms
+src/ui       panels · overlays (benchmarks/compare/saved/wizard/assembly/share/onboarding)
+data/        parts · games · curated presets (indicative INR pricing)
+docs/        ARCHITECTURE · AUDIT-AND-QA · ASSETS-PIPELINE · ROADMAP
 ```
+
+## Controls
+Wheel = zoom · drag = orbit · right-drag = pan · double-click part = focus · keys **1-5** tabs, **g** glass, **x** x-ray, **e** explode, **f** flythrough.
 
 ## Updating prices
-Edit `data/parts.json`. Each part has `price`, `mrp`, `volatility` (`stable|rising|falling`) and `updated` (ISO date). Prices are **indicative** — the UI links out to Amazon.in, Flipkart, MDComputers, PrimeABGB and Vedant search pages so users verify before buying.
+Edit `data/parts.json` (`price`, `mrp`, `volatility`, `updated`). Prices are indicative; the UI links to Amazon.in / Flipkart / MDComputers / PrimeABGB / Vedant for verification.
 
-## Keyboard & accessibility
-- All controls are reachable by keyboard with visible focus rings
-- Parts can be added via the **Add** button (drag-drop is optional, not required)
-- Beginner mode adds plain-language explanations
-- `prefers-reduced-motion` disables intro, particles and decorative animation
-
-## Future upgrade notes
-- **Live pricing**: replace `data/parts.json` with a scheduled scraper (e.g. GitLab CI job writing JSON artifacts). Keep the same schema.
-- **Auth + cloud save**: builds serialize to a small JSON (see Export). Point save/load at any REST endpoint; `store.js` isolates persistence.
-- **Affiliate links**: `ui.js → storeLinks()` centralizes outbound URLs — append affiliate tags there.
-- **More models**: `scene.js` uses procedural geometry; swap in glTF part models per `part.id` without touching engines.
-- **Multi-storage / multi-GPU**: build slots are single-select today; extend `store.state.build` to arrays.
+## Docs
+Start with `docs/ARCHITECTURE.md` (why this stack), `docs/AUDIT-AND-QA.md` (what was broken in v1 and how it was fixed + QA checklist), `docs/ASSETS-PIPELINE.md` (glTF/Draco/Blender upgrade path), `docs/ROADMAP.md`.
