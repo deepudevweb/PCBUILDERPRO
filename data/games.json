@@ -1,0 +1,23 @@
+{
+"meta": {"note": "base = est. avg FPS at 1080p High with a 100-score GPU and 100-score CPU. cpuWeight = how CPU-bound the title is (0-1)."},
+"games": [
+{"id":"valorant","name":"Valorant","base":480,"cpuWeight":0.6,"minVram":2,"esports":true},
+{"id":"cs2","name":"Counter-Strike 2","base":380,"cpuWeight":0.55,"minVram":4,"esports":true},
+{"id":"bgmi","name":"BGMI / PUBG PC","base":220,"cpuWeight":0.45,"minVram":4,"esports":true},
+{"id":"fortnite","name":"Fortnite (Performance)","base":240,"cpuWeight":0.5,"minVram":4,"esports":true},
+{"id":"apex","name":"Apex Legends","base":200,"cpuWeight":0.45,"minVram":6,"esports":true},
+{"id":"gtav","name":"GTA V Enhanced","base":160,"cpuWeight":0.4,"minVram":4,"esports":false},
+{"id":"gta6","name":"GTA VI (estimated)","base":70,"cpuWeight":0.35,"minVram":12,"esports":false,"estimated":true},
+{"id":"cyberpunk","name":"Cyberpunk 2077","base":95,"cpuWeight":0.3,"minVram":8,"esports":false},
+{"id":"rdr2","name":"Red Dead Redemption 2","base":110,"cpuWeight":0.3,"minVram":6,"esports":false},
+{"id":"eldenring","name":"Elden Ring","base":95,"cpuWeight":0.35,"minVram":6,"esports":false,"cap":60},
+{"id":"spiderman","name":"Marvel's Spider-Man","base":130,"cpuWeight":0.45,"minVram":8,"esports":false},
+{"id":"hogwarts","name":"Hogwarts Legacy","base":100,"cpuWeight":0.35,"minVram":8,"esports":false},
+{"id":"warzone","name":"COD: Warzone","base":140,"cpuWeight":0.45,"minVram":8,"esports":true},
+{"id":"forza","name":"Forza Horizon 5","base":150,"cpuWeight":0.35,"minVram":6,"esports":false},
+{"id":"eafc","name":"EA FC 25","base":240,"cpuWeight":0.4,"minVram":4,"esports":true},
+{"id":"minecraft","name":"Minecraft (vanilla)","base":300,"cpuWeight":0.7,"minVram":2,"esports":false},
+{"id":"roblox","name":"Roblox","base":280,"cpuWeight":0.65,"minVram":2,"esports":false},
+{"id":"helldivers","name":"Helldivers 2","base":110,"cpuWeight":0.4,"minVram":8,"esports":false}
+]
+}
