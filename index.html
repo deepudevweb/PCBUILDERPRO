@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PCCRAFT — India's Ultimate 3D PC Builder</title>
+<meta name="description" content="Build your dream PC in 3D. India-focused INR pricing, compatibility engine, benchmarks, and a full desk setup designer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-logo">PC<span>CRAFT</span></div>
+    <div class="intro-tag">India's Ultimate 3D PC Builder</div>
+    <div class="intro-bar"><i></i></div>
+  </div>
+</div>
+
+<header id="topbar">
+  <div class="brand">PC<span>CRAFT</span><em>3D Builder · India</em></div>
+  <div class="stats">
+    <div class="stat"><label>Total</label><b id="statCost">₹0</b></div>
+    <div class="stat"><label>Load</label><b id="statWatts">0W</b></div>
+    <div class="stat"><label>Compatibility</label><b id="statCompat">—</b></div>
+    <div class="stat"><label>Performance</label><b id="statPerf">—</b></div>
+  </div>
+  <div class="actions">
+    <select id="smartBuild" title="Generate a curated build for your budget">
+      <option value="">⚡ Smart Build…</option>
+    </select>
+    <button id="btnBeginner" class="ghost" title="Simple explanations for first-time builders">🎓 Beginner</button>
+    <button id="btnSave" title="Save this build in your browser">💾 Save</button>
+    <button id="btnShare" title="Copy a shareable link">🔗 Share</button>
+    <button id="btnExport" class="ghost" title="Download build as JSON">⬇ Export</button>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="catalog" aria-label="Parts catalog">
+    <div class="cat-head">
+      <input id="search" type="search" placeholder="Search parts… (e.g. RTX 5070)" aria-label="Search parts"/>
+      <div id="chips" class="chips" role="tablist"></div>
+      <div class="filters">
+        <label class="range-label">Max <input id="priceRange" type="range" min="500" max="250000" step="500" value="250000"/></label>
+        <span id="priceRangeVal">Any</span>
+        <select id="sortBy" aria-label="Sort parts">
+          <option value="rec">Recommended</option>
+          <option value="priceAsc">Price ↑</option>
+          <option value="priceDesc">Price ↓</option>
+          <option value="perf">Performance</option>
+        </select>
+      </div>
+      <p id="beginnerTip" class="beginner-tip hidden"></p>
+    </div>
+    <div id="partList" class="part-list"></div>
+    <div id="setupControls" class="setup-controls hidden">
+      <h4>Room preset</h4>
+      <div id="roomPresets" class="preset-row"></div>
+      <h4>Monitors</h4>
+      <div class="preset-row" id="monRow">
+        <button data-mon="1" class="mini on">Single</button>
+        <button data-mon="2" class="mini">Dual</button>
+        <button data-mon="3" class="mini">Triple</button>
+      </div>
+      <h4>Ambient RGB</h4>
+      <div class="preset-row">
+        <button id="stripToggle" class="mini on">Wall strip ON</button>
+      </div>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <canvas id="scene" aria-label="3D PC builder scene"></canvas>
+    <div id="viewControls" role="toolbar" aria-label="View controls">
+      <button id="vGlass" class="on" title="Toggle tempered glass side panel">Glass</button>
+      <button id="vXray" title="See through the chassis">X-Ray</button>
+      <button id="vExplode" title="Exploded view of all installed parts">Explode</button>
+      <button id="vFly" title="Cinematic camera flythrough">Flythrough</button>
+    </div>
+    <div id="rgbDock" aria-label="RGB controls">
+      <div id="rgbThemes" class="swatches"></div>
+      <select id="rgbMode" title="RGB animation mode">
+        <option value="static">Static</option>
+        <option value="breathing">Breathing</option>
+        <option value="wave" selected>Wave</option>
+        <option value="rainbow">Rainbow</option>
+        <option value="pulse">Pulse</option>
+      </select>
+    </div>
+    <div id="dropHint" class="hidden">Drop to install</div>
+    <div id="overlay" class="hidden"><div id="overlayInner"></div></div>
+  </section>
+
+  <aside id="inspector" aria-label="Details and analytics">
+    <div id="partDetail"><p class="muted">Select any part to inspect specs, INR pricing and store links.</p></div>
+    <div id="buildList"></div>
+    <div id="compatPanel"></div>
+    <div id="analyticsPanel"></div>
+  </aside>
+</main>
+
+<nav id="tabs" role="tablist" aria-label="App sections">
+  <button data-tab="builder" class="on" role="tab" aria-selected="true">🖥 Builder</button>
+  <button data-tab="setup" role="tab">🛋 Setup</button>
+  <button data-tab="benchmarks" role="tab">📊 Benchmarks</button>
+  <button data-tab="compare" role="tab">⚖ Compare</button>
+  <button data-tab="saved" role="tab">💾 Saved</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
