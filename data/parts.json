@@ -105,5 +105,5 @@
 {"id":"ac-pad","category":"accessory","name":"Cosmic Byte Equinox XXL Mousepad","brand":"Cosmic Byte","price":900,"mrp":1400,"volatility":"stable","updated":"2026-06-28","rgb":false,"desc":"900x400mm control surface","tags":["value"]},
 {"id":"ac-cable","category":"accessory","name":"Sleeved PSU Extension Kit (white)","brand":"Generic","price":1500,"mrp":2200,"volatility":"stable","updated":"2026-06-28","rgb":false,"desc":"Clean cable aesthetic for glass builds","tags":["aesthetics"]},
 {"id":"ac-cam","category":"accessory","name":"Logitech Brio 100 Full-HD Webcam","brand":"Logitech","price":4500,"mrp":5900,"volatility":"stable","updated":"2026-06-28","rgb":false,"desc":"1080p streaming/meetings camera","tags":["streaming"]}
-]
+] 
 }

@@ -7,11 +7,13 @@ export async function loadCatalog() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' \u2192 HTTP ' + r.status); return r.json(); });
   const [p, g, pr] = await Promise.all([get('data/parts.json'), get('data/games.json'), get('data/presets.json')]);
   state.data.meta = p.meta;
-  state.data.parts = p.parts.map(enrich);
+  state.data.parts = p.parts.map(enrich); 
   state.data.games = g.games;
   state.data.presets = pr.presets;
   state.byId = new Map(state.data.parts.map(x => [x.id, x]));
 }
+
+
 
 function enrich(p) {
   p.popular = (p.tags || []).some(t => ['value', 'india', 'esports', 'flagship', 'x3d'].includes(t));
