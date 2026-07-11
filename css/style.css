@@ -30,7 +30,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
 .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));animation:introFill 1.2s ease forwards}
 @keyframes introFill{to{width:100%}}
 
-#topbar{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:16px;padding:0 16px;background:rgba(11,13,22,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:40}
+#topbar{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:16px;padding:0 16px;background:rgba(11,13,22,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:40;overflow-x:auto;white-space:nowrap;}
 .brand{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:2px;white-space:nowrap}
 .brand span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand em{display:block;font-family:var(--font);font-style:normal;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
@@ -205,6 +205,7 @@ button.mini{padding:5px 10px;font-size:11px}
 
 @media (max-width:1180px){#layout{grid-template-columns:280px 1fr 300px}}
 @media (max-width:920px){
+  #topbar { overflow-x: auto; }
   #layout{grid-template-columns:1fr;grid-template-rows:1fr 42vh;overflow-y:auto}
   aside#catalog{order:2;border-right:none;border-top:1px solid var(--line);max-height:42vh}
   #inspector{display:none}
@@ -212,5 +213,20 @@ button.mini{padding:5px 10px;font-size:11px}
   .stats{display:none}
   #tabs button{min-width:0;flex:1;font-size:11px}
   #viewControls{max-width:94%}
+}
+@media (max-width: 600px) {
+  #topbar { padding: 0 8px; gap: 8px; height: 52px; }
+  .brand { font-size: 16px; }
+  .brand em { display: none; }
+  #layout { top: 52px; bottom: 52px; grid-template-rows: 1fr 45vh; }
+  aside#catalog { max-height: 45vh; }
+  #tabs { height: 52px; padding: 0 4px; gap: 4px; overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; }
+  #tabs button { font-size: 11px; padding: 8px 10px; white-space: nowrap; flex: 0 0 auto; }
+  .card { grid-template-columns: 44px 1fr; gap: 10px; padding: 10px; }
+  .thumb { width: 44px; height: 44px; font-size: 10px; }
+  .card h5 { font-size: 12px; }
+  #overlayInner { padding: 16px 14px 60px; }
+  .score-grid, .wiz-cards, .ob-cards { grid-template-columns: 1fr; }
+  .game-table, .compare-table { display: block; overflow-x: auto; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
